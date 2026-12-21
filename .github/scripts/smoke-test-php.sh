@@ -10,7 +10,7 @@ case "$series" in
   8.3) minimum=8.3.36 ;;
   8.4) minimum=8.4.27 ;;
   8.5) minimum=8.5.13 ;;
-  8.6) minimum=8.6.0 ;;
+  8.6) minimum=8.6.1 ;;
   *) echo "Unsupported PHP series: $series" >&2; exit 1 ;;
 esac
 

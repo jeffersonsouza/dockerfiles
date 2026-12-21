@@ -4,7 +4,7 @@ Imagens Nginx e PHP-FPM publicadas em `jeffersonsouza/nginx` e `jeffersonsouza/p
 
 ## PHP 8.6 e atualização do PHP 8.5 — 22/11/2026
 
-O build da série 8.5 exige agora PHP **8.5.13 ou superior**, incluindo a [atualização de segurança oficial](https://www.php.net/releases/8_5_13.php). A nova série 8.6 exige PHP **8.6.0 ou superior**, usa pacotes `php86-*` para o runtime e as extensões e carrega suas próprias configurações em `new/8.6-fpm/`. As tags de destino são `jeffersonsouza/php:8.5-nginx` e `jeffersonsouza/php:8.6-nginx`; a publicação depende do sucesso dos workflows.
+O build da série 8.5 exige agora PHP **8.5.13 ou superior**, incluindo a [atualização de segurança oficial](https://www.php.net/releases/8_5_13.php). A série 8.6 exige PHP **8.6.1 ou superior**, usa pacotes `php86-*` para o runtime e as extensões e carrega suas próprias configurações em `new/8.6-fpm/`. As tags de destino são `jeffersonsouza/php:8.5-nginx` e `jeffersonsouza/php:8.6-nginx`; a publicação depende do sucesso dos workflows.
 
 O [PHP 8.6 ainda pertence ao repositório Alpine edge/testing](https://pkgs.alpinelinux.org/package/edge/testing/x86_64/php86). Por isso, essa série usa a base personalizada `jeffersonsouza/nginx:alpine-edge`, com Nginx e módulos da mesma branch edge, e habilita `testing` com a tag `@testing` apenas para PHP e suas dependências. Não misture esses APKs com Alpine estável. Essa base acompanha uma distribuição de desenvolvimento; migre para uma versão estável quando todos os pacotes estiverem disponíveis nela. PHP 8.5 continua no Alpine 3.24.
 
@@ -27,7 +27,7 @@ Esses releases corrigem **CVE-2026-109618 e CVE-2026-109619**, conforme o [aviso
 | 8.3 | Alpine 3.24 | Pacotes `php83-*` do Alpine, com mínimo 8.3.36 |
 | 8.4 | Alpine 3.24 | Pacotes `php84-*` do Alpine, com mínimo 8.4.27 |
 | 8.5 | Alpine 3.24 | Pacotes `php85-*` do Alpine, com mínimo 8.5.13 |
-| 8.6 | Alpine edge | Pacotes `php86-*` de `edge/testing`, com mínimo 8.6.0 |
+| 8.6 | Alpine edge | Pacotes `php86-*` de `edge/testing`, com mínimo 8.6.1 |
 
 PHP 8.3–8.5 voltaram a usar pacotes prontos: seus Dockerfiles não executam `install-php-extensions`. Os índices oficiais Alpine 3.24 consultados em 22/10/2026 ofereciam os três patches corrigidos e Redis/Brotli/Imagick correspondentes em AMD64 e ARM64. Os módulos padrão `posix`, `sqlite3` e `xmlreader` também são mantidos por APK. A imagem Nginx continua sendo a personalizada deste repositório, com seus módulos, regras de bots e arquivos. O build compara os hashes do binário Nginx e de todos os módulos antes e depois de instalar PHP, falhando se algum deles for substituído.
 

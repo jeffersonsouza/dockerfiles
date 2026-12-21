@@ -11,7 +11,7 @@ RUN grep -Eq '^https?://[^[:space:]]+/edge/main/?$' /etc/apk/repositories && \
     printf '%s\n' '@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing' >> /etc/apk/repositories && \
     sha256sum /usr/sbin/nginx /usr/lib/nginx/modules/*.so > /tmp/nginx-checksums && \
     apk add --no-cache --upgrade ca-certificates curl supervisor \
-        "php86@testing>=8.6.0" \
+        "php86@testing>=8.6.1" \
         php86-fpm@testing \
         php86-bcmath@testing \
         php86-ctype@testing \
@@ -61,7 +61,7 @@ COPY nginx/config/http.d/default.conf nginx/config/http.d/php-fpm.conf nginx/con
 # hadolint ignore=SC2016
 RUN sed -i 's|#include /etc/nginx/http.d/php-fpm.conf;|include /etc/nginx/http.d/php-fpm.conf;|' /etc/nginx/http.d/default.conf && \
     sed -i 's/worker_processes[[:space:]]*auto;/worker_processes 1;/' /etc/nginx/nginx.conf && \
-    php -r 'if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 6 || version_compare(PHP_VERSION, "8.6.0", "<")) { fwrite(STDERR, "Unexpected or vulnerable PHP version: " . PHP_VERSION . PHP_EOL); exit(1); }' && \
+    php -r 'if (PHP_MAJOR_VERSION !== 8 || PHP_MINOR_VERSION !== 6 || version_compare(PHP_VERSION, "8.6.1", "<")) { fwrite(STDERR, "Unexpected or vulnerable PHP version: " . PHP_VERSION . PHP_EOL); exit(1); }' && \
     php-fpm --test && \
     nginx -t
 
