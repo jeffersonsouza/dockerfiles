@@ -8,6 +8,8 @@ O build da série 8.5 exige agora PHP **8.5.13 ou superior**, incluindo a [atual
 
 O [PHP 8.6 ainda pertence ao repositório Alpine edge/testing](https://pkgs.alpinelinux.org/package/edge/testing/x86_64/php86). Por isso, essa série usa a base personalizada `jeffersonsouza/nginx:alpine-edge`, com Nginx e módulos da mesma branch edge, e habilita `testing` com a tag `@testing` apenas para PHP e suas dependências. Não misture esses APKs com Alpine estável. Essa base acompanha uma distribuição de desenvolvimento; migre para uma versão estável quando todos os pacotes estiverem disponíveis nela. PHP 8.5 continua no Alpine 3.24.
 
+O PHP 8.6 também exige `sqlite-libs>=3.55.0-r1`, revisão que corrige **CVE-2026-154739 e CVE-2026-154740** segundo a [base oficial de segurança do Alpine](https://secdb.alpinelinux.org/edge/main.json). O Alpine aplica as correções como backport; a versão SQLite informada pelo PHP continua sendo `3.55.0`. Os testes conferem a revisão APK e executam operações de escrita/leitura em memória pelas extensões `sqlite3` e `pdo_sqlite`.
+
 ## Atualização de segurança de 21/10/2026
 
 | Série | PHP na imagem | Tag publicada |

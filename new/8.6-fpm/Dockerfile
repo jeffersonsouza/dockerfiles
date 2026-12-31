@@ -7,10 +7,12 @@ ENV PHP_INI_DIR=/usr/local/etc/php \
     PHP_FPM_MAX_CHILDREN=1
 
 # Keep the customized Nginx binary and modules while installing prebuilt PHP packages.
+# Alpine backports CVE-2026-154739 and CVE-2026-154740 in sqlite-libs 3.55.0-r1.
 RUN grep -Eq '^https?://[^[:space:]]+/edge/main/?$' /etc/apk/repositories && \
     printf '%s\n' '@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing' >> /etc/apk/repositories && \
     sha256sum /usr/sbin/nginx /usr/lib/nginx/modules/*.so > /tmp/nginx-checksums && \
     apk add --no-cache --upgrade ca-certificates curl supervisor \
+        "sqlite-libs>=3.55.0-r1" \
         "php86@testing>=8.6.1" \
         php86-fpm@testing \
         php86-bcmath@testing \

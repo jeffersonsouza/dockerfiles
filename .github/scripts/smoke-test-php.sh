@@ -21,6 +21,7 @@ else
     apk info --exists "php$1" "php$1-fpm"
     if [ "$1" = 86 ]; then
       grep -Eq "^https?://[^[:space:]]+/edge/main/?$" /etc/apk/repositories
+      apk info --exists "sqlite-libs>=3.55.0-r1"
     else
       test "$(cut -d . -f 1,2 /etc/alpine-release)" = 3.24
     fi
@@ -48,6 +49,17 @@ docker run --rm --entrypoint php "$image" -r '
     foreach ($extensions as $extension) {
         if (!extension_loaded($extension)) {
             fwrite(STDERR, "Missing extension: " . $extension . PHP_EOL);
+            exit(1);
+        }
+    }
+    if ($argv[1] === "8.6") {
+        $sqlite = new SQLite3(":memory:");
+        $sqlite->exec("CREATE TABLE smoke (n INTEGER); INSERT INTO smoke VALUES (86)");
+        $pdo = new PDO("sqlite::memory:");
+        $pdo->exec("CREATE TABLE smoke (n INTEGER); INSERT INTO smoke VALUES (86)");
+        if ($sqlite->querySingle("SELECT n FROM smoke") !== 86
+            || $pdo->query("SELECT n FROM smoke")->fetchColumn() !== 86) {
+            fwrite(STDERR, "SQLite3/PDO SQLite round-trip failed" . PHP_EOL);
             exit(1);
         }
     }
